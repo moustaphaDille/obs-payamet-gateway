@@ -1,0 +1,41 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+{
+  "manifestVersion": "2.0.0",
+  "signatureType": "grafana",
+  "signedByOrg": "grafana",
+  "signedByOrgName": "Grafana Labs",
+  "plugin": "jaeger",
+  "version": "13.0.9",
+  "time": 1796420427487,
+  "keyId": "7e4d0c6a708866e7",
+  "files": {
+    "plugin.json": "41978e98c1401a50f4300c7c1d3f964607a76da0fa5f2a88866fb33b72fd7a75",
+    "mockTraceResponse.json": "5e2727694f8f05d4a21be29e6743b3e2fbd39b23ddd5f1fa4bc517be3ae6b141",
+    "img/jaeger_logo.svg": "2ba67eeda60b39315f13f2e490f0e3f0509b1c0fc581c3683d677e677cdf54f0",
+    "README.md": "c9729e23181899ee40b5ae97b00fc89b166ecd068b1503675f2011ebb9a91f42",
+    "schema/v0alpha1/settings.examples.json": "0dda5af2c4204ab50b420dc75a7d8886ce28ee2d3d9e04a505db115291e1a3a7",
+    "schema/v0alpha1/settings.json": "e4dd8ea78a0463c09724bf9e7eece0e8055f15a96911187c179a6e56966d3847",
+    "schema/v0alpha1.json": "537c971cb2386ab4d37661e83593c5913cfae7df595544f417bb2373cd8387c9",
+    "schema/dsconfig.json": "5baeb3773a8c56092f62bf51e25bb613a43df4ecb84afd437a3821eb51939e5f",
+    "LICENSE": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+    "CHANGELOG.md": "1b8fb97d93f73bac43b69d3fc953b941e0ba1b13b5e3646c570214fd6c00a7cc",
+    "mockJsonResponse.json": "aeb5a89092ef7f2a885649cb8ee6cca584d4ca2102ec7afb5edaf1da3fc3ceb8",
+    "module.js.map": "f120fc85c4ebd8eceea1f4a150392edf08800d36260a1dcc534fefcf35a44863",
+    "mockSearchResponse.json": "bbc42aa20c96e20e2226aab983f72b8fc5aad15d77167b5424a8d816345633de",
+    "gpx_grafana-jaeger-datasource_linux_amd64": "e7c83b329c9c9803dd41ca782bd43f6ca9d61df69511a1a7dfd825936526d1a5",
+    "go_plugin_build_manifest": "efbecb80adf00dfc9c11832433902316223bda08d082673b20dd9e4f055d8cf0",
+    "module.js": "3ad1a5ab30b2f042ed6016af1f901587734089a44fc5ae98c3af942c03d9f2e2"
+  }
+}
+-----BEGIN PGP SIGNATURE-----
+
+wsA8BAETCgBtBYJrEzNLCRB+TQxqcIhm50UUAAAAAAAcACBzYWx0QG5vdGF0
+aW9ucy5vcGVucGdwanMub3JnIkCYrmUAlDFBBoxm8kV63Q0LBX6jVRAVXnyI
+PudTXCMWIQTzOyW2kQdOhGNlcPN+TQxqcIhm5wAAvosB/i9i+FeyuF5VbrY0
+z2Kzs7MiSz5+zWl7xqIiDRe8qKzpI8R05zpjaut7XlDj+c8GTZ8JO5fNSNal
+U8INXugMBykCB2SHtjYis+kKK1XGZf2xYUQyK8Tuo7V9hM17pbQkUOR5V8vp
+RIiBFQct2QMRLx2g0xCDeiLynzPPYh5HrBVhy0SK
+=z/Cy
+-----END PGP SIGNATURE-----

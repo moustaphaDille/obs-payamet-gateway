@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: paygate-api
+provider:
+  latency: 80
+  airtel-money:
+    fail-rate: 0.02
+  my-nita:
+    fail-rate: 0.02
+  amanata:
+    fail-rate: 0.02
+  visa:
+    fail-rate: 0.01
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, prometheus
+  metrics:
+    tags:
+      application: ${spring.application.name}

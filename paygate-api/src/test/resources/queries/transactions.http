@@ -1,0 +1,34 @@
+POST http://localhost:8080/api/transactions
+Content-Type: application/json
+
+{
+  "provider": "AIRTEL_MONEY",
+  "amount": 700,
+  "currency": "USD",
+  "merchantId": "12345"
+
+}
+
+###
+POST http://localhost:8080/api/transactions
+Content-Type: application/json
+
+{
+  "provider": "MY_NITA",
+  "amount": 700,
+  "currency": "USD",
+  "merchantId": "12345"
+
+}
+
+###
+POST http://localhost:8080/api/transactions
+Content-Type: application/json
+
+{
+  "provider": "VISA",
+  "amount": 700,
+  "currency": "USD",
+  "merchantId": "12345"
+
+}
