@@ -15,10 +15,12 @@ const payload = () =>
     });
 
 export const options = {
-    // Define the number of iterations for the test
-    iterations: 10000,
-    vus: 300,
-    duration: "3m",
+    stages: [
+        {duration: "30s", target: 20},
+        {duration: "1m", target: 30},
+        {duration: "1m", target: 200},
+        {duration: "30s", target: 5}
+    ],
     thresholds: {
         http_req_duration: ["p(95)<500"],
         checks: ["rate>0.99"],

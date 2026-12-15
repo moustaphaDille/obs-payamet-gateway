@@ -1,0 +1,24 @@
+logging {
+  level  = "debug"
+  format = "logfmt"
+}
+
+local.file_match "paygate" {
+    path_targets = [
+        {
+            "__path__" = "/var/log/paygate/*.log",
+            "service_name" = "paygate-api",
+        },
+    ]
+}
+
+loki.source.file "paygate" {
+    targets = local.file_match.paygate.targets
+    forward_to = [loki.write.local.receiver]
+}
+
+loki.write "local" {
+    endpoint {
+        url = "http://loki:3100/loki/api/v1/push"
+    }
+}

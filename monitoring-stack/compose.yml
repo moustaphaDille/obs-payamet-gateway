@@ -16,6 +16,47 @@ services:
     networks:
       - applications-network
 
+  loki:
+    image: grafana/loki:3.7.0
+    container_name: loki-monitoring
+    ports:
+      - "3100:3100"
+    command:
+      - --config.file=/mnt/config/loki-config.yaml
+    volumes:
+      - type: bind
+        source: ./loki
+        target: /mnt/config
+        read_only: true
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    networks:
+      - applications-network
+
+  alloy:
+    image: grafana/alloy:v1.21.2
+    container_name: alloy-monitoring
+    ports:
+      - "12345:12345"
+    command:
+      - run
+      - --server.http.listen-addr=0.0.0.0:12345
+      - --storage.path=/var/lib/alloy/data
+      - /etc/alloy/config.alloy
+    volumes:
+      - type: bind
+        source: ./alloy/config.alloy
+        target: /etc/alloy/config.alloy
+        read_only: true
+      - type: bind
+        source: ../logs
+        target: /var/log/paygate
+        read_only: true
+    depends_on:
+      - loki
+    networks:
+      - applications-network
+
   grafana:
     image: grafana/grafana:latest
     container_name: grafana-monitoring
@@ -31,6 +72,9 @@ services:
         source: ./grafana
         target: /var/lib/grafana
         read_only: false
+    depends_on:
+      - prometheus
+      - loki
     networks:
       - applications-network
   k6:

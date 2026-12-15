@@ -1,14 +1,24 @@
 spring:
   application:
     name: paygate-api
+logging:
+  file:
+    name: logs/paygate-api.log
+  level:
+    org.moustapha: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} %level [${spring.application.name}] [%thread] %logger{36}: %msg%n"
+  structured:
+    format:
+      file: ecs
 provider:
   latency: 80
   airtel-money:
-    fail-rate: 0.02
+    fail-rate: 0.01
   my-nita:
-    fail-rate: 0.02
+    fail-rate: 0.10
   amanata:
-    fail-rate: 0.02
+    fail-rate: 0.01
   visa:
     fail-rate: 0.01
 management:
