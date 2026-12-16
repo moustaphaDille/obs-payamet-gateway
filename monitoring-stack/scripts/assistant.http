@@ -5,7 +5,7 @@
 @model = mistral:7b
 
 ### ollama lister les models
-GET {{ollama}}//api/tags
+GET {{ollama}}/api/tags
 
 ### loki lire les erreurs
 GET {{loki}}/loki/api/v1/query_range
@@ -13,16 +13,28 @@ GET {{loki}}/loki/api/v1/query_range
     &since=30m
     &limit=10
 
-@logs =2026-12-16T14:48:26.921736600Z|provider_timeout failed|my_nita|4b049e62-c665-4a29-a8a8-1b2d43662624
-### ollama interpreter les erreurs
+@logs =2026-12-16T18:09:10.440091800Z|provider_timeout failed|my_nita|e07761fc-8ee8-468b-8a4f-7fb8f95d2fd7
+
+### ollama prechauffer le modele (charge en RAM, ne genere rien)
+# @timeout 300
 POST {{ollama}}/api/generate
 Content-Type: application/json
-
 
 {
   "model": "{{model}}",
   "keep_alive": "30m",
-  "options": {"num_ctx": 8192, "temperature": 0},
-  "prompt": "Agis comme un expert en agrégation de paiements. Analyse les erreurs(date, reason, marchand, identifiant) suivantes reçues par la plateforme de paiement. Résume la situation en français, en trois phrases maximum. Identifie le problème principal, son impact potentiel et une recommandation corrective. Voici les erreurs : 2026-12-16T14:48:26.921736600Z|provider_timeout failed|my_nita|4b049e62-c665-4a29-a8a8-1b2d43662624",
+  "options": {"num_ctx": 2048}
+}
+
+### ollama interpreter les erreurs
+# @timeout 300
+POST {{ollama}}/api/generate
+Content-Type: application/json
+
+{
+  "model": "{{model}}",
+  "keep_alive": "30m",
+  "options": {"num_ctx": 2048, "temperature": 0, "num_predict": 200},
+  "prompt": "Agis comme un expert en agrégation de paiements. Analyse les erreurs (date, reason, marchand, identifiant) suivantes reçues par la plateforme de paiement. Résume la situation en français, en trois phrases maximum. Identifie le problème principal, son impact potentiel et une recommandation corrective. Voici les erreurs : 2026-12-16T18:09:10.440091800Z|provider_timeout failed|my_nita|e07761fc-8ee8-468b-8a4f-7fb8f95d2fd7",
   "stream": false
 }
