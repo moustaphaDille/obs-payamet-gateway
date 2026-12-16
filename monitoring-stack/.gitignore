@@ -1,0 +1,9 @@
+grafana/*
+!grafana/gitkeep
+
+k6/*json
+k6/*.html
+
+.DS_Store
+
+ollama/*

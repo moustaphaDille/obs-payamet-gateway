@@ -92,6 +92,23 @@ services:
         read_only: true
     networks:
       - applications-network
+
+  ollama:
+    image: ollama/ollama:0.40.13
+    container_name: ollama
+    ports:
+      - "3500:11434"
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    profiles:
+      - ia
+    volumes:
+      - type: bind
+        source: ./ollama
+        target: /root/.ollama
+        read_only: false
+    networks:
+      - applications-network
 networks:
   applications-network:
     name: applications-network
